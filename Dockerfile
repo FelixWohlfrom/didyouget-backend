@@ -28,13 +28,14 @@ FROM node:26.14.0-alpine AS production
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 
+RUN npm install -g npm@latest
+
 WORKDIR /app
 
 RUN chown node:node ./
 USER node
 
 COPY package*.json ./
-RUN npm install -g npm@latest
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=development /app/dist ./dist
