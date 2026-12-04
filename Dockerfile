@@ -8,7 +8,17 @@ RUN npm ci
 
 COPY tsconfig.json ./
 COPY src src
-RUN ["npm", "run", "build"]
+
+RUN npm install -g npm@latest
+RUN npm run build
+
+FROM development AS test
+
+COPY tests tests
+COPY .jest .jest
+COPY jest.config.js ./
+
+RUN npm run test
 
 # Now build the production image only containing the compiled js code
 FROM node:26.14.0-alpine AS production

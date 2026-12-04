@@ -38,6 +38,15 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
+      - name: Build and test Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: False
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          target: test
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
