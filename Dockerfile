@@ -15,6 +15,8 @@ RUN npm run build
 FROM development AS test
 
 COPY tests tests
+COPY jest.config.js ./
+
 RUN npm run test
 
 # Now build the production image only containing the compiled js code
