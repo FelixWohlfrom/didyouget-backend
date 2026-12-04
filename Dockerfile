@@ -15,6 +15,7 @@ RUN npm run build
 FROM development AS test
 
 COPY tests tests
+COPY .jest .jest
 COPY jest.config.js ./
 
 RUN npm run test
