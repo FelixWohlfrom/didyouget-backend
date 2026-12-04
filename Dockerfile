@@ -14,6 +14,7 @@ RUN npm run build
 
 FROM development AS test
 
+COPY tests tests
 RUN npm run test
 
 # Now build the production image only containing the compiled js code
