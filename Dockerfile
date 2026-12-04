@@ -34,6 +34,7 @@ RUN chown node:node ./
 USER node
 
 COPY package*.json ./
+RUN npm install -g npm@latest
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=development /app/dist ./dist
