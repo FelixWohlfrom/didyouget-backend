@@ -3,13 +3,14 @@ FROM node:26.14.0-alpine AS development
 
 WORKDIR /app
 
+RUN npm install -g npm@latest
+
 COPY package*.json ./
 RUN npm ci
 
 COPY tsconfig.json ./
 COPY src src
 
-RUN npm install -g npm@latest
 RUN npm run build
 
 FROM development AS test
@@ -26,6 +27,8 @@ FROM node:26.14.0-alpine AS production
 # Run in production by default
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
+
+RUN npm install -g npm@latest
 
 WORKDIR /app
 
