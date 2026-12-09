@@ -1,5 +1,5 @@
 # First create development image to build the js code
-FROM node:26.14.0-alpine AS development
+FROM node:26.15.0-alpine AS development
 
 WORKDIR /app
 
@@ -22,7 +22,7 @@ COPY jest.config.js ./
 RUN npm run test
 
 # Now build the production image only containing the compiled js code
-FROM node:26.14.0-alpine AS production
+FROM node:26.15.0-alpine AS production
 
 # Run in production by default
 ARG NODE_ENV=production
