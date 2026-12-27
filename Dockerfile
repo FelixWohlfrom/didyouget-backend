@@ -37,6 +37,7 @@ RUN npm install -g npm@">=12"
 RUN chown node:node ./
 USER node
 
+COPY package*.json ./
 RUN npm ci --omit=dev
 
 COPY --from=development /app/dist ./dist
