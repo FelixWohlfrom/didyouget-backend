@@ -38,9 +38,6 @@ COPY --from=development /app/dist ./dist
 EXPOSE 4000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD node -e "
-const http = require('http');
-http.request({host:'localhost',port:4000,path:'/graphql',method:'POST',headers:{'Content-Type':'application/json'}},res=>{if(res.statusCode>=200&&res.statusCode<500)process.exit(0);else process.exit(1)}).on('error',()=>process.exit(1)).end(JSON.stringify({query:'query Health{health{success}}'}))
-"
+  CMD node -e "const http = require('http');http.request({host:'localhost',port:4000,path:'/graphql',method:'POST',headers:{'Content-Type':'application/json'}},res=>{if(res.statusCode>=200&&res.statusCode<500)process.exit(0);else process.exit(1)}).on('error',()=>process.exit(1)).end(JSON.stringify({query:'query Health{health{success}}'}))"
 
 CMD ["node", "dist/index.js"]
