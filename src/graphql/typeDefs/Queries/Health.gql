@@ -1,0 +1,6 @@
+type Query {
+    """
+        Returns the health status of the GraphQL server.
+    """
+    health: Status!
+}
