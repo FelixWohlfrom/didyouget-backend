@@ -3,6 +3,8 @@ FROM node:26.15.1-alpine AS development
 
 WORKDIR /app
 
+RUN npm install npm@">=12"
+
 COPY package*.json ./
 RUN npm ci
 
@@ -27,6 +29,8 @@ ARG NODE_ENV=production
 ENV NODE_ENV=$NODE_ENV
 
 WORKDIR /app
+
+RUN npm install npm@">=12"
 
 RUN chown node:node ./
 USER node
