@@ -1,35 +1,21 @@
-import { DataSource } from "typeorm";
 import { ListItem } from "../../../../db/model/ListItem";
-import { ShoppingList } from "../../../../db/model/Shoppinglist";
-import { DidYouGetLoginData } from "../../../../utils/auth/model";
+import { accessibleItem, ListContext } from "../../shoppingListAccess";
 
 export const updateShoppingListItem = async (
     _parent: object,
     args: {
         input: {
-            shoppingListItemId: number
+            shoppingListItemId: string | number
             newValue: string
             bought: boolean
         }
     },
-    context: { auth: DidYouGetLoginData, db: DataSource },
+    context: ListContext,
 ) => {
     const { shoppingListItemId, newValue, bought } = args.input;
 
-    const listItem = await context.db
-        .getRepository(ListItem)
-        .findOneBy([{ id: shoppingListItemId }]);
-
-    let list = null;
-    if (listItem) {
-        list = await context.db
-            .getRepository(ShoppingList)
-            .findOneBy([{ id: listItem?.listId }]);
-    }
-
-    // we know that we only have valid links in our db, so either we have both
-    // list item and list, or none
-    if (!listItem || list?.ownerId !== context.auth.userid) {
+    const listItem = await accessibleItem(context, shoppingListItemId);
+    if (!listItem) {
         return {
             success: false,
             failureMessage: "Unknown list item",

@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column, ManyToMany, OneToMany } from "typeorm";
 import { Device } from "./Device";
 import { ShoppingList } from "./Shoppinglist";
 
@@ -21,4 +21,9 @@ export class User {
 
     @OneToMany(() => ShoppingList, shoppingList => shoppingList.owner)
     declare shoppingLists: ShoppingList[];
+
+    @ManyToMany(() => ShoppingList, list => list.sharedWith, {
+        onDelete: "CASCADE",
+    })
+    declare sharedShoppingLists: ShoppingList[];
 }

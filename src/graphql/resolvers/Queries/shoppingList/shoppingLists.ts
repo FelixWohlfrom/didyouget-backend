@@ -1,17 +1,16 @@
-import { DataSource } from "typeorm";
-import { ShoppingList } from "../../../../db/model/Shoppinglist";
-import { DidYouGetLoginData } from "../../../../utils/auth/model";
+import { accessibleLists, ListContext } from "../../shoppingListAccess";
 
 export const shoppingLists = async (
     _parent: object,
     _args: object,
-    context: { auth: DidYouGetLoginData, db: DataSource },
+    context: ListContext,
 ) => {
-    return context.db.getRepository(ShoppingList).find({
-        where: { ownerId: context.auth.userid },
-        relations: {
-            listItems: true,
-        },
-        order: { id: "ASC", listItems: { id: "ASC" } },
-    });
+    return accessibleLists(context)
+        .leftJoinAndSelect("list.listItems", "item")
+        .leftJoin("list.sharedWith", "recipient")
+        .addSelect(["recipient.id", "recipient.username"])
+        .orderBy("list.id", "ASC")
+        .addOrderBy("item.id", "ASC")
+        .addOrderBy("recipient.id", "ASC")
+        .getMany();
 };

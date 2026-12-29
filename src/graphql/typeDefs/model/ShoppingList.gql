@@ -2,5 +2,6 @@ type ShoppingList {
     id: ID!,
     ownerId: ID!,
     name: String!,
+    sharedWith: [User],
     listItems: [ShoppingListItem]
 }
