@@ -17,6 +17,7 @@ export const addShoppingList = async (
 
     // Queries will also return an empty list on no items.
     result.listItems = [];
+    result.sharedWith = [];
 
     return result;
 };

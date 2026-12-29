@@ -22,6 +22,8 @@ export const permissions = shield(
             addShoppingList: isAuthorized,
             renameShoppingList: isAuthorized,
             deleteShoppingList: isAuthorized,
+            shareShoppingList: isAuthorized,
+            unshareShoppingList: isAuthorized,
             // ShoppingListItem
             addShoppingListItem: isAuthorized,
             deleteShoppingListItem: isAuthorized,

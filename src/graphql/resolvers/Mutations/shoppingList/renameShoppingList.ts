@@ -1,26 +1,22 @@
-import { DataSource } from "typeorm";
 import { ShoppingList } from "../../../../db/model/Shoppinglist";
-import { DidYouGetLoginData } from "../../../../utils/auth/model";
+import { accessibleList, ListContext } from "../../shoppingListAccess";
 
 export const renameShoppingList = async (
     _parent: object,
-    args: { input: { id: number, name: string } },
-    context: { auth: DidYouGetLoginData, db: DataSource },
+    args: { input: { id: string | number, name: string } },
+    context: ListContext,
 ) => {
     const { id, name } = args.input;
 
-    const repo = context.db.getRepository(ShoppingList);
-    const list = await repo.findOneBy([{ id: id }]);
-
-    if (list?.ownerId !== context.auth.userid) {
+    const list = await accessibleList(context, id);
+    if (!list) {
         return {
             success: false,
             failureMessage: "Unknown list",
         };
     }
 
-    list.name = name;
-    await repo.save(list);
+    await context.db.getRepository(ShoppingList).update(list.id, { name });
 
     return {
         success: true,

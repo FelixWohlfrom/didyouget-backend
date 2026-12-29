@@ -1,25 +1,24 @@
-import { DataSource } from "typeorm";
 import { ShoppingList } from "../../../../db/model/Shoppinglist";
-import { DidYouGetLoginData } from "../../../../utils/auth/model";
+import { parseId, ListContext } from "../../shoppingListAccess";
 
 export const deleteShoppingList = async (
     _parent: object,
-    args: { input: { id: number } },
-    context: { auth: DidYouGetLoginData, db: DataSource },
+    args: { input: { id: string | number } },
+    context: ListContext,
 ) => {
     const { id } = args.input;
 
-    const repo = context.db.getRepository(ShoppingList);
-    const list = await repo.findOneBy([{ id: id }]);
+    const listId = parseId(id);
+    const result = listId && await context.db.getRepository(ShoppingList)
+        .delete({ id: listId, ownerId: context.auth.userid });
 
-    if (list?.ownerId !== context.auth.userid) {
+    if (!result || !result.affected) {
         return {
             success: false,
             failureMessage: "Unknown list",
         };
     }
 
-    await repo.delete(list);
     return {
         success: true,
     };

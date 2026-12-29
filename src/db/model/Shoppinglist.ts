@@ -1,6 +1,8 @@
 import {
     Column,
     Entity,
+    JoinTable,
+    ManyToMany,
     ManyToOne,
     OneToMany,
     PrimaryGeneratedColumn,
@@ -29,6 +31,12 @@ export class ShoppingList {
         onDelete: "CASCADE",
     })
     declare owner: User;
+
+    @ManyToMany(() => User, user => user.sharedShoppingLists, {
+        onDelete: "CASCADE",
+    })
+    @JoinTable()
+    declare sharedWith: User[];
 
     @OneToMany(() => ListItem, listItem => listItem.list)
     declare listItems: ListItem[];

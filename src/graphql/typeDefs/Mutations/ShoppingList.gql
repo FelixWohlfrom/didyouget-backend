@@ -11,7 +11,19 @@ input deleteShoppingListInput {
     id: ID!
 }
 
+input shareShoppingListInput {
+    id: ID!
+    userId: ID!
+}
+
+input unshareShoppingListInput {
+    id: ID!
+    userId: ID!
+}
+
 type Mutation {
+    shareShoppingList(input: shareShoppingListInput!): Status!
+    unshareShoppingList(input: unshareShoppingListInput!): Status!
     addShoppingList(input: addShoppingListInput): ShoppingList
     renameShoppingList(input: renameShoppingListInput): Status!
     deleteShoppingList(input: deleteShoppingListInput): Status!
